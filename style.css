@@ -1,0 +1,376 @@
+:root {
+    --primary-color: #B13BFF;
+    --text-dark: #E2E2E2; /* Silver/white for text on dark bg */
+    --text-light: #B0B0B0;
+    --bg-color: #0b0710; /* Deep panther black */
+    --rose-dust: #2a1b38;
+    --glow: rgba(177, 59, 255, 0.4);
+    --heart-red: #B13BFF; /* Vibrant Wakanda Purple */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'Playfair Display', serif;
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    perspective: 1000px;
+}
+
+/* Panther Theme Background */
+.vintage-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('abstract-dark-purple-elegant-corporate-background-vector.jpg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.5;
+    mix-blend-mode: normal;
+    pointer-events: none;
+    z-index: 1;
+    box-shadow: inset 0 0 200px rgba(0, 0, 0, 0.95);
+}
+
+/* Soft animated glow */
+body::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, var(--glow) 0%, transparent 60%);
+    animation: slowGlow 8s infinite alternate;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes slowGlow {
+    0% { transform: scale(0.8) translate(10%, 10%); opacity: 0.3; }
+    100% { transform: scale(1.1) translate(-10%, -10%); opacity: 0.7; }
+}
+
+/* Petals */
+#petals-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.petal {
+    position: absolute;
+    background-image: url('petal.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.6;
+    mix-blend-mode: screen;
+    animation: fall linear infinite;
+    /* Convert the petal to a glowing purple element */
+    filter: sepia(1) hue-rotate(240deg) saturate(4) brightness(0.8) drop-shadow(0 0 8px rgba(177, 59, 255, 0.6));
+}
+
+@keyframes fall {
+    0% { transform: translateY(-50px) rotate(0deg) translateX(0); opacity: 0; }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.7; }
+    100% { transform: translateY(100vh) rotate(360deg) translateX(50px); opacity: 0; }
+}
+
+/* Page Transitions */
+.page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease-in-out, visibility 0.5s, transform 0.5s ease-in-out;
+    z-index: 5;
+    transform: scale(0.95);
+}
+
+.page.active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+.content-wrapper {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    max-width: 500px;
+    width: 90%;
+    margin: 0 auto;
+    background: rgba(15, 10, 25, 0.85); /* Dark Panther glass */
+    border: 1px solid rgba(177, 59, 255, 0.3);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(177, 59, 255, 0.15);
+    backdrop-filter: blur(12px);
+    transform: translateY(20px) translateZ(50px);
+    animation: floatUp 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes floatUp {
+    to { transform: translateY(0) translateZ(50px); }
+}
+
+/* Typography */
+.heading, .song-title {
+    font-family: 'Dancing Script', cursive;
+    color: var(--text-dark);
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 15px rgba(177, 59, 255, 0.8), 0 0 30px rgba(177, 59, 255, 0.4); /* Neon Glow */
+    letter-spacing: 1px;
+}
+
+.subtext {
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+    font-weight: 600;
+}
+
+/* Typewriter effect */
+.typewriter-text {
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid var(--heart-red);
+    animation: typing 1.5s steps(40, end), blink-caret .75s step-end infinite;
+    display: inline-block;
+    margin: 0 auto 2rem auto;
+}
+
+@keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: var(--heart-red); }
+}
+
+/* Buttons */
+.button-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    min-height: 100px;
+    position: relative;
+}
+
+.btn {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    padding: 10px 30px;
+    border: 2px solid var(--heart-red);
+    background: rgba(15, 10, 25, 0.95);
+    color: var(--text-dark);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.15s cubic-bezier(0.25, 0.8, 0.25, 1);
+    outline: none;
+    font-weight: bold;
+    letter-spacing: 1px;
+    box-shadow: 0 0 10px rgba(177, 59, 255, 0.3);
+    backdrop-filter: blur(4px);
+}
+
+.btn:hover {
+    background: var(--heart-red);
+    color: #ffffff;
+    box-shadow: 0 0 25px rgba(177, 59, 255, 0.8);
+    transform: translateY(-3px) scale(1.05);
+    border-color: #d18cff;
+}
+
+#btn-yes {
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), font-size 0.2s ease, padding 0.2s ease;
+    z-index: 10;
+}
+
+#btn-no {
+    position: relative;
+    transition: left 0.1s ease, top 0.1s ease, transform 0.15s ease;
+}
+
+/* Song Page */
+.song-wrapper {
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.player-container {
+    margin: 10px 0 20px;
+}
+
+.btn-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    border: 2px solid var(--heart-red);
+    background: rgba(15, 10, 25, 0.6);
+    color: var(--text-dark);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 10px;
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 0 10px rgba(177, 59, 255, 0.2);
+}
+
+.btn-icon:hover {
+    background: var(--heart-red);
+    color: #ffffff;
+    transform: scale(1.15);
+    box-shadow: 0 0 30px rgba(177, 59, 255, 0.9);
+    border-color: #d18cff;
+}
+
+.play-icon {
+    width: 28px;
+    height: 28px;
+    margin-left: 4px;
+}
+
+.instruction {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    font-style: italic;
+    font-weight: 600;
+}
+
+.progress-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.progress-container span {
+    font-size: 0.85rem;
+    color: var(--text-dark);
+    font-family: monospace;
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(177, 59, 255, 0.5);
+}
+
+#progress-bar {
+    flex: 1;
+    -webkit-appearance: none;
+    height: 6px;
+    background: rgba(177, 59, 255, 0.2);
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+#progress-bar::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--heart-red);
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(177, 59, 255, 0.9);
+    transition: transform 0.1s;
+}
+
+#progress-bar::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+.lyrics {
+    margin-top: 15px;
+    height: 350px;
+    overflow-y: auto;
+    padding: 20px 25px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 15px;
+    border: 1px solid rgba(177, 59, 255, 0.2);
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+.lyrics::-webkit-scrollbar {
+    width: 6px;
+}
+.lyrics::-webkit-scrollbar-thumb {
+    background: rgba(177, 59, 255, 0.5);
+    border-radius: 3px;
+    box-shadow: 0 0 5px rgba(177, 59, 255, 0.8);
+}
+.lyrics::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 3px;
+}
+
+.lyric-line {
+    font-size: 1.15rem;
+    margin-bottom: 5px;
+    color: var(--text-dark);
+    line-height: 1.5;
+    font-weight: 500;
+    text-shadow: 0 0 5px rgba(177, 59, 255, 0.3);
+}
+
+@media (max-width: 600px) {
+    .heading, .song-title {
+        font-size: 2.4rem;
+    }
+    .subtext {
+        font-size: 1rem;
+    }
+    .content-wrapper {
+        padding: 1.5rem 1rem;
+        width: 95%;
+    }
+    .typewriter-text {
+        white-space: normal;
+        border-right: none;
+        animation: none;
+    }
+    .btn {
+        padding: 8px 16px;
+        font-size: 1rem;
+    }
+    .button-group {
+        gap: 10px;
+    }
+}

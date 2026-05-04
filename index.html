@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>My Only Love</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background overlay for vintage effect -->
+    <div class="vintage-overlay"></div>
+
+    <!-- Floating petals container -->
+    <div id="petals-container"></div>
+
+    <!-- Page 1: Interactive Love Entry Page -->
+    <section id="entry-page" class="page active">
+        <div class="content-wrapper">
+            <h1 class="heading">Happy Birthday, My Love 💜</h1>
+            <p class="subtext typewriter-text">Are you ready, my happy poppy baby? 🥺💜</p>
+            <div class="button-group">
+                <button id="btn-yes" class="btn">YES</button>
+                <button id="btn-no" class="btn">NO</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 2: Song Experience Page -->
+    <section id="song-page" class="page">
+        <div class="content-wrapper song-wrapper">
+            <h1 class="song-title">My Only Love</h1>
+            
+            <div class="player-container">
+                <button id="btn-play" class="btn-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor" class="play-icon"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+                <p id="play-instruction" class="instruction">Tap to Play</p>
+                <div id="progress-container" class="progress-container" style="display: none;">
+                    <span id="current-time">0:00</span>
+                    <input type="range" id="progress-bar" value="0" max="100" step="0.1">
+                    <span id="duration">0:00</span>
+                </div>
+                <!-- Replace 'your-audio-file.mp3' with your actual audio file name once you place it in this folder -->
+                <audio id="audio-player" src="My Only Love.mp3"></audio>
+            </div>
+
+            <div id="lyrics-container" class="lyrics">
+                <p class="lyric-line">I met you in school with a secret smile,</p>
+                <p class="lyric-line">We hid what we felt for a little while.</p>
+                <p class="lyric-line">From eighth grade whispers to holding tight,</p>
+                <p class="lyric-line">You stayed by my side through every fight.</p>
+                <br>
+                <p class="lyric-line">When the world found out and the rumors grew,</p>
+                <p class="lyric-line">You held my hand like I always knew.</p>
+                <p class="lyric-line">Six months of silence, no calls at all,</p>
+                <p class="lyric-line">One simple hello, you broke the wall.</p>
+                <br>
+                <p class="lyric-line">My only love, you’re my whole world,</p>
+                <p class="lyric-line">My only love, my precious boy.</p>
+                <p class="lyric-line">I won’t leave you, not ever, not now,</p>
+                <p class="lyric-line">My only love, I make this vow.</p>
+                <br>
+                <p class="lyric-line">My only love, you’re all I see,</p>
+                <p class="lyric-line">My only love, you’re my destiny.</p>
+                <p class="lyric-line">I can’t imagine a life apart,</p>
+                <p class="lyric-line">My only love, you own my heart.</p>
+                <br>
+                <p class="lyric-line">Different colleges, different towns,</p>
+                <p class="lyric-line">Still you were there when I was down.</p>
+                <p class="lyric-line">You came to see me, crossed every mile,</p>
+                <p class="lyric-line">Two years apart, still worth the while.</p>
+                <br>
+                <p class="lyric-line">Caught again with tears in my eyes,</p>
+                <p class="lyric-line">You stood so strong through all the cries.</p>
+                <p class="lyric-line">Even when broke with nothing to show,</p>
+                <p class="lyric-line">You gave me a love that continues to grow.</p>
+                <br>
+                <p class="lyric-line">My only love, you’re my whole world,</p>
+                <p class="lyric-line">My only love, my precious boy.</p>
+                <p class="lyric-line">I won’t leave you, not ever, not now,</p>
+                <p class="lyric-line">My only love, I make this vow.</p>
+                <br>
+                <p class="lyric-line">My only love, you’re all I see,</p>
+                <p class="lyric-line">My only love, you’re my destiny.</p>
+                <p class="lyric-line">I can’t imagine a life apart,</p>
+                <p class="lyric-line">My only love, you own my heart.</p>
+                <br>
+                <p class="lyric-line">Fifty kilometers, traffic and rain,</p>
+                <p class="lyric-line">You came to me through every strain.</p>
+                <p class="lyric-line">This cruel world won’t pull you away,</p>
+                <p class="lyric-line">I’m by your side and here I’ll stay.</p>
+                <br>
+                <p class="lyric-line">They say I’m short-tempered, hard to tame,</p>
+                <p class="lyric-line">But with you near, I’m not the same.</p>
+                <p class="lyric-line">Ten long years and I never shout,</p>
+                <p class="lyric-line">That’s how deep this love runs out.</p>
+                <br>
+                <p class="lyric-line">My only love, you’re my whole world,</p>
+                <p class="lyric-line">My only love, my precious boy.</p>
+                <p class="lyric-line">I won’t leave you, not ever, not now,</p>
+                <p class="lyric-line">My only love, I make this vow.</p>
+                <br>
+                <p class="lyric-line">My only love, you’re all I see,</p>
+                <p class="lyric-line">My only love, you’re my destiny.</p>
+                <p class="lyric-line">I can’t imagine a life apart,</p>
+                <p class="lyric-line">My only love, you own my heart.</p>
+                <br>
+                <p class="lyric-line">I’ll tell our children one sweet day,</p>
+                <p class="lyric-line">Your father was my first baby, I’ll say.</p>
+                <p class="lyric-line">In every lifetime, under every sky,</p>
+                <p class="lyric-line">It’s you and me, just you and I...</p>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
